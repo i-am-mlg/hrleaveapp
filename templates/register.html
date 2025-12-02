@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register User - LeaveHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body class="register-page">
+    <div class="main-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <img src="{{ url_for('static', filename='images/sp image.jpg') }}" alt="LeaveHub Logo"
+                    style="height:40px;width:40px;border-radius:50%;margin-right:10px;object-fit:cover;" />
+                <div>
+                    <h3>LeaveHub</h3>
+                    <div style="font-size: 12px; opacity: 0.8; margin-top: 2px;">LeaveHub</div>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('admin') }}" class="active"><i class="fas fa-shield-alt"></i> Admin</a></li>
+            </ul>
+
+            <a href="{{ url_for('logout') }}" class="sidebar-logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Register User</h1>
+                <a href="{{ url_for('admin') }}" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Back to Admin
+                </a>
+            </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show"
+                role="alert">
+                <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-circle' }}"></i>
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <!-- Form Card -->
+            <div class="form-card">
+                <div class="form-header">
+                    <h2>
+                        <i class="fas fa-user-plus"></i>
+                        Register New User
+                    </h2>
+                </div>
+
+                <div class="form-body">
+                    <!-- Info Box -->
+                    <div class="info-box">
+                        <i class="fas fa-info-circle"></i>
+                        Fill out all required fields to register a new user in the system.
+                    </div>
+
+                    <form method="POST">
+                        <!-- User Information -->
+                        <div class="form-section">
+                            <div class="section-title">User Information</div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Username <span class="required">*</span></label>
+                                    <input type="text" class="form-control" name="username" placeholder="Enter username"
+                                        required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Password <span class="required">*</span></label>
+                                    <input type="password" class="form-control" name="password"
+                                        placeholder="Enter password" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Employee ID <span class="required">*</span></label>
+                                    <input type="text" class="form-control" name="employee_id"
+                                        placeholder="Enter employee ID" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Department <span class="required">*</span></label>
+                                    <input type="text" class="form-control" name="department"
+                                        placeholder="Enter department" value="General">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Email Address <span class="required">*</span></label>
+                                    <input type="email" class="form-control" name="email"
+                                        placeholder="Enter email address" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Job Title</label>
+                                    <input type="text" class="form-control" name="job_title"
+                                        placeholder="Enter job title (optional)">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Role Assignment -->
+                        <div class="form-section">
+                            <div class="section-title">Role Assignment</div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="is_hr" name="is_hr" value="true">
+                                <label class="form-check-label" for="is_hr">
+                                    Assign HR Role (Can approve/reject leaves)
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-user-check"></i> Register User
+                            </button>
+                            <a href="{{ url_for('admin') }}" class="btn-cancel">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Close alerts
+        document.querySelectorAll('.alert-dismissible').forEach(alert => {
+            setTimeout(() => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            }, 5000);
+        });
+        (function () {
+            var btn = document.getElementById('mobileSidebarToggle');
+            if (!btn) return;
+            var sidebar = document.querySelector('.sidebar');
+            btn.addEventListener('click', function () {
+                if (sidebar) sidebar.classList.toggle('sidebar-hidden');
+            });
+        })();
+    </script>
+</body>
+
+</html>
